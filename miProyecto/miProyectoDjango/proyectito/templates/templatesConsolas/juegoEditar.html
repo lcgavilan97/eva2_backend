@@ -1,0 +1,53 @@
+{% extends 'templatesConsolas/base.html' %}
+{% load static %}
+
+{% block title %}Editar {{ juego.titulo }}{% endblock %}
+
+{% block content %}
+    <h1>Editar Juego: {{ juego.titulo }}</h1>
+    <div class="form-container">
+        <form method="post" class="juego-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" name="titulo" value="{{ juego.titulo }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="genero">Género:</label>
+                <input type="text" id="genero" name="genero" value="{{ juego.genero }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="lanzamiento">Año de lanzamiento:</label>
+                <input type="number" id="lanzamiento" name="lanzamiento" value="{{ juego.lanzamiento }}" required min="1970" max="2030">
+            </div>
+            
+            <div class="form-group">
+                <label for="desarrollador">Desarrollador:</label>
+                <input type="text" id="desarrollador" name="desarrollador" value="{{ juego.desarrollador }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="valoracion">Valoración:</label>
+                <input type="text" id="valoracion" name="valoracion" value="{{ juego.valoracion }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="imagen">Imagen:</label>
+                <input type="text" id="imagen" name="imagen" value="{{ juego.imagen }}" required>
+                <small>Nombre del archivo de imagen (ej: mario.jpg)</small>
+            </div>
+            
+            <div class="form-buttons">
+                <button type="submit" class="btn btn-save">Guardar Cambios</button>
+                <a href="{% url 'juego_detalle' consola_codigo juego_index %}" class="btn btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+            </div>
+        </form>
+    </div>
+</body>
+</html>

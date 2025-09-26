@@ -1,0 +1,36 @@
+{% extends 'templatesConsolas/base.html' %}
+{% load static %}
+
+{% block title %}Eliminar {{ juego.titulo }}{% endblock %}
+
+{% block content %}
+    <h1>Confirmar Eliminación</h1>
+    <div class="delete-container">
+        <div class="delete-warning">
+            <h2>¿Estás seguro que deseas eliminar este juego?</h2>
+            <div class="juego-info-delete">
+                <img src="{% static 'images/' %}{{ juego.imagen }}" alt="{{ juego.titulo }}" class="juego-imagen-delete">
+                <div class="juego-detalles-delete">
+                    <p><strong>Título:</strong> {{ juego.titulo }}</p>
+                    <p><strong>Género:</strong> {{ juego.genero }}</p>
+                    <p><strong>Desarrollador:</strong> {{ juego.desarrollador }}</p>
+                    <p><strong>Consola:</strong> {{ consola_nombre }}</p>
+                </div>
+            </div>
+            <p class="warning-text">Esta acción no se puede deshacer.</p>
+        </div>
+        
+        <div class="delete-buttons">
+            <form method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-delete-confirm">Sí, Eliminar</button>
+            </form>
+            <a href="{% url 'juego_detalle' consola_codigo juego_index %}" class="btn btn-cancel">Cancelar</a>
+        </div>
+    </div>
+{% endblock %}
+            <a href="{% url 'juego_detalle' consola_codigo juego_index %}" class="btn btn-cancel">Cancelar</a>
+        </div>
+    </div>
+</body>
+</html>

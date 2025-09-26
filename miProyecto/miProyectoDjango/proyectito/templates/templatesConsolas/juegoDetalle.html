@@ -1,0 +1,42 @@
+{% extends 'templatesConsolas/base.html' %}
+{% load static %}
+
+{% block title %}Detalle de {{ juego.titulo }}{% endblock %}
+
+{% block content %}
+    {% if juego %}
+        <h1>{{ juego.titulo }}</h1>
+        <div class="juego-detalle-container">
+            <img src="{% static 'images/' %}{{ juego.imagen }}" alt="{{ juego.titulo }}" class="juego-detalle-imagen">
+            <div class="juego-detalle-info">
+                <p><strong>Consola:</strong> {{ consola_nombre }}</p>
+                <p><strong>Género:</strong> {{ juego.genero }}</p>
+                <p><strong>Año de lanzamiento:</strong> {{ juego.lanzamiento }}</p>
+                <p><strong>Desarrollador:</strong> {{ juego.desarrollador }}</p>
+                <p><strong>Valoración:</strong> {{ juego.valoracion }}</p>
+                
+               
+                <div class="mantenedor-buttons">
+                    <a href="{% url 'juego_editar' consola_codigo juego_index %}" class="btn btn-edit">Editar Juego</a>
+                    <a href="{% url 'juego_eliminar' consola_codigo juego_index %}" class="btn btn-delete">Eliminar Juego</a>
+                </div>
+            </div>
+        </div>
+        <div class="back-link">
+            <a href="{% url 'juegos_consola' consola_codigo %}">Volver a los juegos de {{ consola_nombre }}</a>
+        </div>
+    {% else %}
+        <h1>Juego no encontrado</h1>
+        <p>El juego que buscas no existe.</p>
+        <div class="back-link">
+            <a href="{% url 'consolas' %}">Volver a las consolas</a>
+        </div>
+    {% endif %}
+{% endblock %}
+</body>
+</html>
+
+
+
+</body>
+</html>

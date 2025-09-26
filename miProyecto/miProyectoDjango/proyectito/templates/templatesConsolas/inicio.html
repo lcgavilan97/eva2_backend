@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectito Django</title>
+</head>
+<body>
+    {% extends 'templatesConsolas/base.html' %}
+
+    {% block title %}Inicio - Consolas Nintendo{% endblock %}
+
+    {% block content %}
+        <div class="container text-center mt-5">
+            <section class="hero-section">
+                <h1 class="display-4 mb-4">¡Bienvenido a Nintendo World!</h1>
+                <p class="lead mb-4">Explora las consolas más icónicas de Nintendo y sus juegos legendarios</p>
+                <div class="hero-buttons">
+                    <a href="{% url 'consolas' %}" class="btn btn-primary btn-lg">Ver Consolas</a>
+                </div>
+            </section>
+        </div>
+    {% endblock %}
+</body>
+</html>

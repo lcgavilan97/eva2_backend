@@ -1,0 +1,538 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    background-image: linear-gradient(to right, #f4f7f6, #e9ecef);
+    color: #495057;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #343a40;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.consolas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.consola-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.consola-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: #007bff;
+}
+
+.consola-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.consola-card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+.consola-image-container {
+    position: relative;
+}
+
+.btn-juegos {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #007bff;
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.consola-card:hover .btn-juegos {
+    opacity: 1;
+}
+
+.consola-card-content {
+    padding: 20px;
+}
+
+.consola-card h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #343a40;
+}
+
+.consola-card p {
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+/* Estilos para la página de juegos */
+.juegos-lista {
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.juego-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.juego-item:last-child {
+    border-bottom: none;
+}
+
+.juego-imagen {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 20px;
+}
+
+.juego-info {
+    flex-grow: 1;
+}
+
+.juego-item h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.juego-item h2 a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.juego-item h2 a:hover {
+    text-decoration: underline;
+}
+
+.juego-item p {
+    margin: 5px 0 0;
+    color: #6c757d;
+}
+
+/* Estilos para la página de detalle del juego */
+.juego-detalle-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: flex-start;
+}
+
+.juego-detalle-imagen {
+    width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-right: 30px;
+}
+
+.juego-detalle-info {
+    flex-grow: 1;
+}
+
+.juego-detalle-info p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.juego-detalle-info p strong {
+    color: #343a40;
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.back-link a {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.back-link a:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para botones del mantenedor */
+.mantenedor-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #218838;
+    text-decoration: none;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+    text-decoration: none;
+}
+
+.btn-save {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-save:hover {
+    background-color: #0056b3;
+}
+
+.btn-cancel {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: #545b62;
+    text-decoration: none;
+}
+
+.btn-delete-confirm {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-delete-confirm:hover {
+    background-color: #c82333;
+}
+
+.btn-add {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.btn-add:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+    color: white;
+}
+
+/* Estilos para formularios */
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.juego-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #343a40;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.form-group small {
+    margin-top: 5px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Estilos para página de eliminación */
+.delete-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.delete-warning h2 {
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.juego-info-delete {
+    display: flex;
+    align-items: center;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.juego-imagen-delete {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.juego-detalles-delete p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.warning-text {
+    color: #dc3545;
+    font-weight: bold;
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.delete-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+/* Estilos para la navbar */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.content-wrapper {
+    padding-top: 20px;
+    min-height: calc(100vh - 56px);
+}
+
+/* Estilos para la página de inicio */
+.hero-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.hero-buttons .btn {
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: bold;
+}
+
+/* Estilos para filtros */
+.filtros-container {
+    max-width: 800px;
+    margin: 20px auto 40px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filtros-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: end;
+}
+
+.filtro-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filtro-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #343a40;
+}
+
+.filtro-group .form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.filtro-group .form-control:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.filtro-buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.filtro-buttons .btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.filtro-buttons .btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.filtro-buttons .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.filtro-buttons .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.filtro-buttons .btn-secondary:hover {
+    background-color: #545b62;
+    text-decoration: none;
+}
+
+/* Mejoras responsivas */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 20px;
+    }
+    
+    .hero-buttons .btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+    
+    .hero-buttons .me-3 {
+        margin-right: 0 !important;
+    }
+    
+    .filtros-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filtro-group {
+        min-width: auto;
+    }
+    
+    .filtro-buttons {
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .filtro-buttons .btn {
+        flex: 1;
+    }
+}

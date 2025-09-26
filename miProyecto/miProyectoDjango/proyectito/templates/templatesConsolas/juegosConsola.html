@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% extends 'templatesConsolas/base.html' %}
+{% load static %}
+
+{% block title %}Juegos de {{ consola_nombre }}{% endblock %}
+
+{% block content %}
+    <div class="header-section">
+        <h1>Juegos Destacados de {{ consola_nombre }}</h1>
+        <div class="header-actions">
+            <a href="{% url 'juego_agregar' consola_codigo %}" class="btn btn-add">+ Agregar Nuevo Juego</a>
+        </div>
+    </div>
+    
+
+    <div class="filtros-container">
+        <form method="post" class="filtros-form">
+            {% csrf_token %}
+            <div class="filtro-group">
+                <label for="genero">Filtrar por Género:</label>
+                <select name="genero" id="genero" class="form-control">
+                    <option value="">Todos los géneros</option>
+                    {% for genero in generos_disponibles %}
+                        <option value="{{ genero }}" {% if filtro_genero == genero %}selected{% endif %}>
+                            {{ genero }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filtro-group">
+                <label for="desarrollador">Filtrar por Desarrollador:</label>
+                <select name="desarrollador" id="desarrollador" class="form-control">
+                    <option value="">Todos los desarrolladores</option>
+                    {% for desarrollador in desarrolladores_disponibles %}
+                        <option value="{{ desarrollador }}" {% if filtro_desarrollador == desarrollador %}selected{% endif %}>
+                            {{ desarrollador }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filtro-buttons">
+                <button type="submit" class="btn btn-primary">Aplicar Filtros</button>
+                <a href="{% url 'juegos_consola' consola_codigo %}" class="btn btn-secondary">Limpiar Filtros</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="juegos-lista">
+        {% for juego in juegos %}
+            <div class="juego-item">
+                <img src="{% static 'images/' %}{{ juego.imagen }}" alt="{{ juego.titulo }}" class="juego-imagen">
+                <div class="juego-info">
+                    <h2><a href="{% url 'juego_detalle' consola_codigo forloop.counter0 %}">{{ juego.titulo }}</a></h2>
+                    <p>Género: {{ juego.genero }}</p>
+                    <p>Desarrollador: {{ juego.desarrollador }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>No se encontraron juegos con los filtros aplicados.</p>
+            <a href="{% url 'juegos_consola' consola_codigo %}" class="btn btn-secondary">Ver todos los juegos</a>
+        {% endfor %}
+    </div>
+    <div class="back-link">
+        <a href="{% url 'consolas' %}">Volver a las consolas</a>
+    </div>
+{% endblock %}

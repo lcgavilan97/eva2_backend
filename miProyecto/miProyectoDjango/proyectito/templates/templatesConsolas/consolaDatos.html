@@ -1,0 +1,23 @@
+{% extends 'templatesConsolas/base.html' %}
+{% load static %}
+
+{% block title %}Consolas Nintendo{% endblock %}
+
+{% block content %}
+    <h1>Consolas de Nintendo</h1>
+    <div class="consolas-grid">
+        {% for codigo,detalles in consolas.items %}
+        <div class="consola-card">
+            <div class="consola-image-container">
+                <img src="{% static 'images/' %}{{ detalles.1 }}" alt="{{ detalles.0 }}">
+                <a href="{% url 'juegos_consola' codigo %}" class="btn-juegos">Ver Juegos</a>
+            </div>
+            <div class="consola-card-content">
+                <h2>{{ detalles.0 }}</h2>
+                <p>Tipo: {{ detalles.2 }}</p>
+                <p>Lanzamiento: {{ detalles.3 }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
